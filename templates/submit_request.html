@@ -1,22 +1,29 @@
 {% extends "base.html" %}
+
 {% block content %}
+<section class="card">
+  <h2>Submit Your Request</h2>
 
-<h2>Submit Your Request</h2>
-
-<form method="post">
-    <label>Name:</label>
+  <form method="post" class="request-form">
+    <label>Name *</label>
     <input type="text" name="name" required>
 
-    <label>Email:</label>
+    <label>Email *</label>
     <input type="email" name="email" required>
 
-    <label>Service Needed:</label>
+    <label>Service Needed *</label>
     <input type="text" name="service" required>
 
-    <label>Details:</label>
-    <textarea name="details" required></textarea>
+    <label>Details *</label>
+    <textarea name="details" rows="4" required></textarea>
 
-    <button type="submit">Submit</button>
-</form>
+    <label>Loan Amount (optional)</label>
+    <input type="text" name="loan_amount" placeholder="e.g. 15000">
 
+    <label>Commitment Fee (optional)</label>
+    <input type="text" name="commitment_fee" placeholder="e.g. 500">
+
+    <button type="submit" class="btn primary">Submit</button>
+  </form>
+</section>
 {% endblock %}

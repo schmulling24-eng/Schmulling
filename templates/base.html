@@ -1,24 +1,41 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Schmulling</title>
+    <meta charset="utf-8" />
+    <title>Schmulling.co</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-    <header>
-        <h2>Schmulling.co</h2>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/request">Make Request</a>
-        </nav>
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1 class="brand">Schmulling.co</h1>
+            <nav class="main-nav">
+                <a href="/">Home</a>
+                <a href="/request">Make Request</a>
+                <a href="/admin">Admin</a>
+            </nav>
+        </div>
     </header>
 
-    <div class="content">
-        {% block content %}{% endblock %}
-    </div>
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-area">
+              {% for category, msg in messages %}
+                <div class="flash {{ category }}">{{ msg }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
 
-    <footer>
-        <p>© 2025 Schmulling.co</p>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025 Schmulling.co — <a href="http://fastloan">fastloan</a></p>
+        </div>
     </footer>
 </body>
 </html>

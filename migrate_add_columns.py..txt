@@ -1,0 +1,28 @@
+# migrate_add_columns.py
+import sqlite3
+import os
+
+DB_PATH = os.path.join(os.path.dirname(__file__), "requests.db")
+if not os.path.exists(DB_PATH):
+    print("Database file not found:", DB_PATH)
+    raise SystemExit(1)
+
+conn = sqlite3.connect(DB_PATH)
+cur = conn.cursor()
+
+# Add columns if they don't exist
+try:
+    cur.execute("ALTER TABLE service_request ADD COLUMN loan_amount TEXT")
+    print("Added column: loan_amount")
+except sqlite3.OperationalError as e:
+    print("loan_amount column may already exist:", e)
+
+try:
+    cur.execute("ALTER TABLE service_request ADD COLUMN commitment_fee TEXT")
+    print("Added column: commitment_fee")
+except sqlite3.OperationalError as e:
+    print("commitment_fee column may already exist:", e)
+
+conn.commit()
+conn.close()
+print("Migration complete.")

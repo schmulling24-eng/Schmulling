@@ -3,24 +3,25 @@
 {% block content %}
 <h2>Admin Dashboard - Service Requests</h2>
 
-<table border="1" cellpadding="10" cellspacing="0">
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Service</th>
-        <th>Details</th>
-        <th>Date Submitted</th>
-    </tr>
+<table class="admin-table">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Service</th><th>Loan</th><th>Commitment Fee</th><th>Details</th><th>Submitted</th>
+      </tr>
+    </thead>
+    <tbody>
     {% for r in requests %}
-    <tr>
+      <tr>
         <td>{{ r.id }}</td>
         <td>{{ r.name }}</td>
         <td>{{ r.email }}</td>
         <td>{{ r.service }}</td>
+        <td>{{ r.loan_amount or "-" }}</td>
+        <td>{{ r.commitment_fee or "-" }}</td>
         <td>{{ r.details }}</td>
         <td>{{ r.date_submitted.strftime("%Y-%m-%d %H:%M") }}</td>
-    </tr>
+      </tr>
     {% endfor %}
+    </tbody>
 </table>
 {% endblock %}
