@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Admin Dashboard - Service Requests</h2>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Service</th>
+        <th>Details</th>
+        <th>Date Submitted</th>
+    </tr>
+    {% for r in requests %}
+    <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.email }}</td>
+        <td>{{ r.service }}</td>
+        <td>{{ r.details }}</td>
+        <td>{{ r.date_submitted.strftime("%Y-%m-%d %H:%M") }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
